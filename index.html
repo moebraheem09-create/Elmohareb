@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>الفتح</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,7 +20,7 @@
 /* ═══════════════════════════════════════════════════════
    الإعدادات
    ═══════════════════════════════════════════════════════ */
-const APP_VERSION = "1.0.0";
+const APP_VERSION = "1.2.0";
 
 const CONFIG = {
   city: "بنها",
@@ -113,7 +115,7 @@ const CONFIG = {
   .wrap{
     position:relative;z-index:1;
     max-width:520px;margin:0 auto;
-    padding:max(18px,env(safe-area-inset-top)) 16px calc(114px + env(safe-area-inset-bottom));
+    padding:max(18px,env(safe-area-inset-top)) 16px calc(132px + env(safe-area-inset-bottom));
   }
 
   /* ─────────── الترويسة ─────────── */
@@ -122,9 +124,14 @@ const CONFIG = {
     font-family:var(--mono);font-size:11px;letter-spacing:.08em;
     color:var(--muted);padding-bottom:12px;
   }
-  #clock{font-size:15px;color:var(--pale);font-weight:400;letter-spacing:.04em}
-  .bar .right{text-align:left;line-height:1.5}
-  .bar .hijri{color:var(--dim);font-size:10px}
+  #clock{font-size:16px;color:var(--pale);font-weight:400;letter-spacing:.04em}
+  #clock em,.pr .t em{
+    font-style:normal;font-family:var(--body);
+    font-size:.78em;color:var(--muted);
+    margin-inline-start:3px;letter-spacing:normal;
+  }
+  .bar .right{text-align:left;line-height:1.5;font-family:var(--body);letter-spacing:normal;font-size:11.5px}
+  .bar .hijri{color:var(--dim);font-size:10.5px}
 
   /* ─────────── الآية ─────────── */
   .verse{text-align:center;padding:26px 6px 30px}
@@ -169,7 +176,7 @@ const CONFIG = {
     letter-spacing:.03em;margin:0;white-space:nowrap;color:var(--pale);
   }
   .rule::after{content:"";flex:1;height:1px;background:var(--line)}
-  .rule .tag{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+  .rule .tag{font-size:11.5px;color:var(--muted);white-space:nowrap}
 
   section{margin-bottom:30px}
 
@@ -178,10 +185,10 @@ const CONFIG = {
   .streak .now{display:flex;align-items:baseline;gap:9px;margin-bottom:4px}
   .streak .now .d{font-family:var(--mono);font-size:52px;font-weight:300;color:var(--pale);line-height:.9}
   .streak .now .u{font-size:14px;color:var(--muted)}
-  .streak .hrs{font-family:var(--mono);font-size:12px;color:var(--dim);margin-bottom:18px}
+  .streak .hrs{font-size:12.5px;color:var(--dim);margin-bottom:18px}
   .record{border-top:1px solid var(--line);padding-top:16px}
   .record .row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:9px}
-  .record .row b{font-family:var(--mono);color:var(--dawn);font-weight:400}
+  .record .row b{color:var(--dawn);font-weight:400}
   .rbar{height:4px;background:var(--deep);border-radius:2px;overflow:hidden;position:relative}
   .rbar i{position:absolute;inset-block:0;right:0;background:linear-gradient(90deg,var(--ember),var(--dawn));border-radius:2px;transition:width .8s ease;display:block}
   .rnote{font-size:12px;color:var(--dim);margin-top:11px;line-height:1.6}
@@ -206,7 +213,7 @@ const CONFIG = {
   }
   .pr .mark i{width:8px;height:8px;border-radius:50%;background:var(--dawn);transform:scale(0);transition:transform .3s cubic-bezier(.34,1.5,.64,1);display:block}
   .pr .nm{flex:1;min-width:0}
-  .pr .nm small{display:block;font-size:11px;color:var(--dim);font-family:var(--mono);letter-spacing:.03em}
+  .pr .nm small{display:block;font-size:11.5px;color:var(--dim)}
   .pr .t{font-family:var(--mono);font-size:13px;color:var(--muted)}
   .pr.open{border-color:rgba(232,163,61,.4);background:var(--dawn-soft)}
   .pr.open::before{content:"";position:absolute;inset-block:0;right:0;width:2px;background:var(--dawn)}
@@ -234,7 +241,7 @@ const CONFIG = {
   }
   .qseg:focus-visible{outline:2px solid var(--dawn);outline-offset:2px}
   .qseg.on{background:var(--dawn-soft);border-color:rgba(232,163,61,.45);color:var(--dawn)}
-  .qtotal{font-size:12px;color:var(--dim);margin-top:12px;font-family:var(--mono)}
+  .qtotal{font-size:12.5px;color:var(--dim);margin-top:12px}
 
   /* ─────────── إحصائيات ─────────── */
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:5px;overflow:hidden}
@@ -249,9 +256,10 @@ const CONFIG = {
   .brow .tr i{position:absolute;inset-block:0;right:0;background:var(--deepgreen);display:block;transition:width .6s ease}
 
   /* ─────────── ساعات الجهاد ─────────── */
-  .hours{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:6px}
+  .hourrow{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-bottom:5px}
+  .hourrow .hl{font-family:var(--mono);font-size:10px;color:var(--dim);white-space:nowrap;letter-spacing:.03em}
+  .hours{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
   .hcell{aspect-ratio:1;border-radius:2px;background:var(--deep)}
-  .hlabels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:7px}
   .peak{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.65}
   .peak b{color:var(--dawn);font-weight:400;font-family:var(--mono)}
 
@@ -259,7 +267,7 @@ const CONFIG = {
   .log{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:5px;overflow:hidden}
   .lrow{background:var(--surface);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
   .lrow .dt{font-family:var(--mono);font-size:11px;color:var(--dim)}
-  .lrow .dd{font-family:var(--mono);color:var(--pale)}
+  .lrow .dd{color:var(--pale)}
   .lrow.best .dd{color:var(--dawn)}
   .empty{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:18px;font-size:13px;color:var(--dim);text-align:center}
 
@@ -275,7 +283,7 @@ const CONFIG = {
   button.act:focus-visible{outline:2px solid var(--dawn);outline-offset:2px}
   button.act.warn{color:var(--ember);border-color:rgba(196,98,47,.3)}
 
-  footer{text-align:center;font-family:var(--mono);font-size:10px;color:var(--dim);opacity:.55;letter-spacing:.1em;padding-top:22px}
+  footer{text-align:center;font-size:11px;color:var(--dim);opacity:.5;padding-top:26px}
 
   /* ─────────── زرار المقاومة ─────────── */
   #dock{
@@ -296,7 +304,7 @@ const CONFIG = {
   #resist:hover{background:linear-gradient(180deg,rgba(232,163,61,.24),rgba(196,98,47,.14))}
   #resist:active{transform:scale(.985)}
   #resist:focus-visible{outline:2px solid var(--dawn);outline-offset:3px}
-  #resist small{display:block;font-size:11px;color:var(--muted);margin-top:3px;font-family:var(--mono)}
+  #resist small{display:block;font-size:12px;color:var(--muted);margin-top:3px}
   @keyframes ripple{from{transform:translate(-50%,-50%) scale(0);opacity:.45}to{transform:translate(-50%,-50%) scale(9);opacity:0}}
   #resist .rip{
     position:absolute;top:50%;left:50%;width:60px;height:60px;
@@ -427,8 +435,8 @@ const CONFIG = {
 
   <section>
     <div class="rule"><h2>ساعات الجهاد</h2><span class="tag" id="resTag"></span></div>
-    <div class="hours" id="hours"></div>
-    <div class="hlabels"><span>٠٠</span><span>٠٦</span><span>١٢</span><span>١٨</span><span>٢٣</span></div>
+    <div class="hourrow"><span class="hl">١٢ص – ١١ص</span><div class="hours" id="hoursAM"></div></div>
+    <div class="hourrow"><span class="hl">١٢م – ١١م</span><div class="hours" id="hoursPM"></div></div>
     <div class="peak" id="peakNote">اضغط زرار المقاومة كل ما تحس بالشدة — التطبيق هيتعلّم أنهي أوقات أصعب عليك.</div>
   </section>
 
@@ -561,7 +569,12 @@ function times(date){
   }
   return out;
 }
-function hhmm(d){return pad(d.getHours())+":"+pad(d.getMinutes())}
+function t12(h,m){
+  var mer = h<12 ? "ص" : "م";
+  var hh = h%12; if(hh===0) hh=12;
+  return hh+":"+pad(m)+' <em>'+mer+'</em>';
+}
+function hhmm(d){return t12(d.getHours(),d.getMinutes())}
 
 /* اليوم يبدأ من أذان الفجر */
 function islamicDayKey(now){
@@ -587,13 +600,14 @@ function load(){
 function save(){store.set(KEY,JSON.stringify(S))}
 
 var PRAYERS=[
-  {id:"fajr",   name:"الفجر",  pts:12},
-  {id:"subh",   name:"الصبح",  pts:6, fallback:true},
-  {id:"dhuhr",  name:"الظهر",  pts:12},
-  {id:"asr",    name:"العصر",  pts:12},
-  {id:"maghrib",name:"المغرب", pts:12},
-  {id:"isha",   name:"العشاء", pts:12}
+  {id:"fajr",   name:"الفجر",  pts:14},
+  {id:"subh",   name:"الصبح",  pts:7, fallback:true},
+  {id:"dhuhr",  name:"الظهر",  pts:14},
+  {id:"asr",    name:"العصر",  pts:14},
+  {id:"maghrib",name:"المغرب", pts:14},
+  {id:"isha",   name:"العشاء", pts:14}
 ];
+var Q_PTS=30/8;   // الورد كامل = ٣٠ درجة
 var MAX_SCORE=100;
 
 function day(k){ if(!S.days[k]) S.days[k]={p:{},q:0}; return S.days[k]; }
@@ -603,13 +617,21 @@ function scoreOf(k){
   var d=S.days[k]; if(!d) return 0;
   var s=0;
   PRAYERS.forEach(function(p){ if(d.p&&d.p[p.id]) s+=p.pts; });
-  s+=(d.q||0)*3;
-  if(!d.fell) s+=16;
-  return Math.min(s,MAX_SCORE);
+  s+=(d.q||0)*Q_PTS;
+  if(d.fell) s*=0.6;
+  return Math.min(Math.round(s),MAX_SCORE);
+}
+
+/* اليوم يتحسب "مسجّل" لو فيه نشاط فعلي — مش مجرد إن التطبيق اتفتح */
+function hasActivity(k){
+  var d=S.days[k]; if(!d) return false;
+  if(d.fell) return true;
+  if((d.q||0)>0) return true;
+  return !!(d.p && Object.keys(d.p).length);
 }
 function cleanMs(){return Date.now()-S.cleanSince}
 function cleanDays(){return Math.floor(cleanMs()/864e5)}
-function allKeys(){return Object.keys(S.days).sort()}
+function allKeys(){return Object.keys(S.days).filter(hasActivity).sort()}
 function avgScore(){
   var ks=allKeys(); if(!ks.length) return 0;
   var sum=0; ks.forEach(function(k){sum+=scoreOf(k)});
@@ -646,7 +668,8 @@ function prayerState(p,W,d){
 /* ══════════ الرسم ══════════ */
 function renderClock(){
   var n=new Date();
-  el("clock").textContent=pad(n.getHours())+":"+pad(n.getMinutes())+":"+pad(n.getSeconds());
+  var H=n.getHours(), mer=H<12?"ص":"م", hh=H%12||12;
+  el("clock").innerHTML=hh+":"+pad(n.getMinutes())+":"+pad(n.getSeconds())+' <em>'+mer+'</em>';
   var M=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
   var W=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
   el("gdate").textContent=W[n.getDay()]+" "+ar(n.getDate())+" "+M[n.getMonth()]+" "+ar(n.getFullYear());
@@ -768,19 +791,21 @@ function renderStats(){
 
 function renderHours(){
   var h=hourHist(),max=Math.max.apply(null,h)||1;
-  var wrap=el("hours"); wrap.innerHTML="";
+  var am=el("hoursAM"),pm=el("hoursPM");
+  am.innerHTML=""; pm.innerHTML="";
   for(var i=0;i<24;i++){
     var c=document.createElement("div");
     c.className="hcell";
     if(h[i]>0) c.style.background="rgba(232,163,61,"+(0.14+(h[i]/max)*0.72).toFixed(2)+")";
-    c.title=pad(i)+":00 — "+h[i];
-    wrap.appendChild(c);
+    c.title=(i%12||12)+":00 "+(i<12?"AM":"PM")+" — "+h[i];
+    (i<12?am:pm).appendChild(c);
   }
   el("resTag").textContent="النهاردة "+ar(resistIn(864e5));
 
   var peak=h.indexOf(Math.max.apply(null,h));
   if(S.resist.length>=5&&h[peak]>0){
-    el("peakNote").innerHTML="أصعب ساعة عندك: <b>"+pad(peak)+":٠٠</b> — "
+    var ph=peak%12||12, pm=peak<12?"ص":"م";
+    el("peakNote").innerHTML="أصعب ساعة عندك: <b>"+ph+":٠٠ "+pm+"</b> — "
       +ar(h[peak])+" مرة. حاول تحجز الوقت ده بحاجة تانية قبل ما يجي.";
   }
 }
@@ -898,10 +923,11 @@ el("bkRestore").onclick=function(){
     var w=window.innerWidth,h=window.innerHeight;
     c.width=w; c.height=h;
     var x=c.getContext("2d");
-    for(var i=0;i<95;i++){
-      var px=Math.random()*w, py=Math.random()*h*0.72, r=Math.random()*1.1+0.25;
+    for(var i=0;i<55;i++){
+      var py=Math.pow(Math.random(),1.6)*h*0.62;
+      var px=Math.random()*w, r=Math.random()*0.85+0.2;
       x.beginPath(); x.arc(px,py,r,0,7);
-      x.fillStyle="rgba(220,230,240,"+(Math.random()*0.4+0.07).toFixed(2)+")";
+      x.fillStyle="rgba(205,220,238,"+(Math.random()*0.24+0.05).toFixed(2)+")";
       x.fill();
     }
   }
